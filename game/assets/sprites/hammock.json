@@ -1,0 +1,24 @@
+{
+ "anims": {
+  "empty": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  },
+  "occupied": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 1
+  }
+ },
+ "cols": 1,
+ "frame_h": 96,
+ "frame_w": 128,
+ "pivot": [
+  64.0,
+  71.758787847868
+ ],
+ "rows": 2
+}

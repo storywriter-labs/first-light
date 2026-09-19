@@ -1,0 +1,18 @@
+{
+ "anims": {
+  "tv": {
+   "fps": 1,
+   "frames": 2,
+   "loop": true,
+   "row": 0
+  }
+ },
+ "cols": 2,
+ "frame_h": 128,
+ "frame_w": 192,
+ "pivot": [
+  96.0,
+  84.36467529817257
+ ],
+ "rows": 1
+}

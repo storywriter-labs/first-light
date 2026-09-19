@@ -1,0 +1,24 @@
+{
+ "anims": {
+  "a": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  },
+  "b": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 1
+  }
+ },
+ "cols": 1,
+ "frame_h": 32,
+ "frame_w": 32,
+ "pivot": [
+  16.0,
+  21.091168824543143
+ ],
+ "rows": 2
+}

@@ -1,0 +1,24 @@
+{
+ "anims": {
+  "in_tree": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 1
+  },
+  "up": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  }
+ },
+ "cols": 1,
+ "frame_h": 128,
+ "frame_w": 128,
+ "pivot": [
+  64.0,
+  91.15290039756343
+ ],
+ "rows": 2
+}

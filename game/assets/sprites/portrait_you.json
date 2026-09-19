@@ -1,0 +1,18 @@
+{
+ "anims": {
+  "mood": {
+   "fps": 1,
+   "frames": 5,
+   "loop": true,
+   "row": 0
+  }
+ },
+ "cols": 5,
+ "frame_h": 32,
+ "frame_w": 32,
+ "pivot": [
+  16.0,
+  39.87758164144783
+ ],
+ "rows": 1
+}

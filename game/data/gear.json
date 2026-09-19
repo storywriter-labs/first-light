@@ -1,0 +1,682 @@
+[
+ {
+  "id": "tarp",
+  "cat": "Shelter",
+  "name": "Blue poly tarp + cord",
+  "price": 12,
+  "weight": 3,
+  "bulk": 2,
+  "tags": {
+   "shelter": 1,
+   "rainproof": 1
+  },
+  "note": "A roof, in the sense that a hat is a roof."
+ },
+ {
+  "id": "tent_bud",
+  "cat": "Shelter",
+  "name": "Budget 4-person dome",
+  "price": 70,
+  "weight": 9,
+  "bulk": 6,
+  "tags": {
+   "shelter": 2,
+   "rainproof": 1
+  },
+  "note": "Half fly. Fine until it isn't."
+ },
+ {
+  "id": "tent_3s",
+  "cat": "Shelter",
+  "name": "3-season tent, full fly",
+  "price": 220,
+  "weight": 7,
+  "bulk": 5,
+  "tags": {
+   "shelter": 3,
+   "rainproof": 3,
+   "wind": true
+  },
+  "note": "Stays dry in real rain. Takes wind."
+ },
+ {
+  "id": "footprint",
+  "cat": "Shelter",
+  "name": "Tent footprint",
+  "price": 25,
+  "weight": 1,
+  "bulk": 1,
+  "tags": {
+   "footprint": true
+  },
+  "note": "Keeps ground water out from below."
+ },
+ {
+  "id": "canopy",
+  "cat": "Shelter",
+  "name": "10×10 pop-up canopy",
+  "price": 85,
+  "weight": 22,
+  "bulk": 9,
+  "tags": {
+   "shade": true
+  },
+  "note": "Shade. Also a sail, in wind."
+ },
+ {
+  "id": "pad_foam",
+  "cat": "Sleep",
+  "name": "Closed-cell foam pads ×2",
+  "price": 25,
+  "weight": 3,
+  "bulk": 4,
+  "tags": {
+   "pad": 1
+  },
+  "note": "Sleeps. Technically."
+ },
+ {
+  "id": "pad_air",
+  "cat": "Sleep",
+  "name": "Insulated inflatable pads ×2",
+  "price": 180,
+  "weight": 3,
+  "bulk": 2,
+  "tags": {
+   "pad": 3
+  },
+  "note": "3 inches of not-caring what the ground is."
+ },
+ {
+  "id": "cot",
+  "cat": "Sleep",
+  "name": "Camp cot",
+  "price": 120,
+  "weight": 16,
+  "bulk": 8,
+  "tags": {
+   "pad": 3
+  },
+  "note": "Marcus specifically asked."
+ },
+ {
+  "id": "bag_sum",
+  "cat": "Sleep",
+  "name": "Summer bags ×2 (45°F)",
+  "price": 40,
+  "weight": 4,
+  "bulk": 4,
+  "tags": {
+   "warmth": 1
+  },
+  "note": "For nights that stay warm."
+ },
+ {
+  "id": "bag_3s",
+  "cat": "Sleep",
+  "name": "3-season bags ×2 (20°F)",
+  "price": 130,
+  "weight": 6,
+  "bulk": 6,
+  "tags": {
+   "warmth": 3
+  },
+  "note": "For nights that don't."
+ },
+ {
+  "id": "pillows",
+  "cat": "Sleep",
+  "name": "Camp pillows ×3",
+  "price": 15,
+  "weight": 1,
+  "bulk": 2,
+  "tags": {
+   "comfort": 1
+  },
+  "note": ""
+ },
+ {
+  "id": "blanket",
+  "cat": "Sleep",
+  "name": "Fleece blanket",
+  "price": 20,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "warmth": 1,
+   "comfort": 1
+  },
+  "note": "Adds a layer. Dog will claim it."
+ },
+ {
+  "id": "stove_can",
+  "cat": "Cooking",
+  "name": "Canister stove + 1 fuel can",
+  "price": 45,
+  "weight": 1,
+  "bulk": 1,
+  "tags": {
+   "cooks": true
+  },
+  "note": "One can. Should be enough."
+ },
+ {
+  "id": "stove_2b",
+  "cat": "Cooking",
+  "name": "Two-burner camp stove + propane",
+  "price": 90,
+  "weight": 14,
+  "bulk": 6,
+  "tags": {
+   "cooks": true,
+   "cooks_big": true
+  },
+  "note": "Pancakes-capable."
+ },
+ {
+  "id": "cookkit",
+  "cat": "Cooking",
+  "name": "Pot, pan, utensils",
+  "price": 30,
+  "weight": 3,
+  "bulk": 3,
+  "tags": {
+   "cookkit": true
+  },
+  "note": "A stove without this boils nothing."
+ },
+ {
+  "id": "firewood",
+  "cat": "Cooking",
+  "name": "Firewood, 3 bundles",
+  "price": 24,
+  "weight": 45,
+  "bulk": 12,
+  "tags": {
+   "firewood": true
+  },
+  "note": "Heavy. Campgrounds forbid gathering."
+ },
+ {
+  "id": "firestart",
+  "cat": "Cooking",
+  "name": "Lighter + fire starters",
+  "price": 8,
+  "weight": 0.5,
+  "bulk": 0.5,
+  "tags": {
+   "fire": true
+  },
+  "note": "Wet wood needs help."
+ },
+ {
+  "id": "rations",
+  "cat": "Food",
+  "name": "Ramen, bars, instant oats",
+  "price": 40,
+  "weight": 6,
+  "bulk": 4,
+  "tags": {
+   "food": 1
+  },
+  "note": "Three days of fine."
+ },
+ {
+  "id": "cooler",
+  "cat": "Food",
+  "name": "Cooler + real groceries",
+  "price": 120,
+  "weight": 30,
+  "bulk": 12,
+  "tags": {
+   "food": 3,
+   "cooler": true
+  },
+  "note": "Steak night. Raccoons agree."
+ },
+ {
+  "id": "mallows",
+  "cat": "Meals",
+  "name": "S'mores kit",
+  "price": 12,
+  "weight": 2,
+  "bulk": 1,
+  "tags": {
+   "kid_delight": true,
+   "mallows": true
+  },
+  "note": "Needs a fire."
+ },
+ {
+  "id": "dogfood",
+  "cat": "Food",
+  "name": "Dog food + collapsible bowl",
+  "price": 20,
+  "weight": 6,
+  "bulk": 2,
+  "tags": {
+   "dogfood": true
+  },
+  "note": "He will eat yours otherwise."
+ },
+ {
+  "id": "filter",
+  "cat": "Water",
+  "name": "Squeeze water filter",
+  "price": 45,
+  "weight": 0.5,
+  "bulk": 0.5,
+  "tags": {
+   "filter": 2
+  },
+  "note": "Creek to cup."
+ },
+ {
+  "id": "tabs",
+  "cat": "Water",
+  "name": "Purification tablets",
+  "price": 10,
+  "weight": 0.1,
+  "bulk": 0.1,
+  "tags": {
+   "filter": 1
+  },
+  "note": "Works. Tastes like a pool."
+ },
+ {
+  "id": "jugs",
+  "cat": "Water",
+  "name": "5-gallon water jug",
+  "price": 20,
+  "weight": 42,
+  "bulk": 6,
+  "tags": {
+   "jug": true
+  },
+  "note": "Full. For sites with a spigot far away."
+ },
+ {
+  "id": "rainjackets",
+  "cat": "Clothing",
+  "name": "Rain jackets for everyone",
+  "price": 90,
+  "weight": 3,
+  "bulk": 3,
+  "tags": {
+   "raingear": 2
+  },
+  "note": ""
+ },
+ {
+  "id": "ponchos",
+  "cat": "Clothing",
+  "name": "Emergency ponchos ×3",
+  "price": 10,
+  "weight": 0.5,
+  "bulk": 0.5,
+  "tags": {
+   "raingear": 1
+  },
+  "note": "Single-use, in practice."
+ },
+ {
+  "id": "layers",
+  "cat": "Clothing",
+  "name": "Fleece layers + hats",
+  "price": 50,
+  "weight": 3,
+  "bulk": 3,
+  "tags": {
+   "warmth": 1
+  },
+  "note": "Stacks with bags."
+ },
+ {
+  "id": "headlamps",
+  "cat": "Light",
+  "name": "Headlamps ×3",
+  "price": 35,
+  "weight": 0.5,
+  "bulk": 0.5,
+  "tags": {
+   "light": true
+  },
+  "note": "The 2am walk to the toilet."
+ },
+ {
+  "id": "lantern",
+  "cat": "Light",
+  "name": "LED lantern",
+  "price": 25,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "light": true,
+   "comfort": 1
+  },
+  "note": "Makes the table a room."
+ },
+ {
+  "id": "chairs",
+  "cat": "Comfort",
+  "name": "Camp chairs ×3",
+  "price": 60,
+  "weight": 15,
+  "bulk": 9,
+  "tags": {
+   "comfort": 2
+  },
+  "note": "Marcus's second ask."
+ },
+ {
+  "id": "hammock",
+  "cat": "Comfort",
+  "name": "Hammock",
+  "price": 40,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "comfort": 1,
+   "kid_delight": true,
+   "hammock": true
+  },
+  "note": "Needs two trees."
+ },
+ {
+  "id": "bugkit",
+  "cat": "Comfort",
+  "name": "Bug spray + head nets",
+  "price": 18,
+  "weight": 1,
+  "bulk": 1,
+  "tags": {
+   "bugs": true
+  },
+  "note": ""
+ },
+ {
+  "id": "earplugs",
+  "cat": "Comfort",
+  "name": "Earplugs",
+  "price": 5,
+  "weight": 0,
+  "bulk": 0,
+  "tags": {
+   "earplugs": true
+  },
+  "note": "Neighbors."
+ },
+ {
+  "id": "firstaid",
+  "cat": "Safety",
+  "name": "First aid kit",
+  "price": 25,
+  "weight": 1,
+  "bulk": 1,
+  "tags": {
+   "firstaid": true
+  },
+  "note": ""
+ },
+ {
+  "id": "bearcan",
+  "cat": "Safety",
+  "name": "Bear canister",
+  "price": 80,
+  "weight": 3,
+  "bulk": 4,
+  "tags": {
+   "canister": true
+  },
+  "note": "Bear-proof. Also raccoon-proof, mostly."
+ },
+ {
+  "id": "hangkit",
+  "cat": "Safety",
+  "name": "Rope + stuff sack for a food hang",
+  "price": 15,
+  "weight": 1,
+  "bulk": 1,
+  "tags": {
+   "hang": true
+  },
+  "note": "Needs a good branch and some patience."
+ },
+ {
+  "id": "cards",
+  "cat": "Misc",
+  "name": "Deck of cards + travel Uno",
+  "price": 8,
+  "weight": 0.5,
+  "bulk": 0.5,
+  "tags": {
+   "cards": true
+  },
+  "note": "Rain insurance."
+ },
+ {
+  "id": "swimkit",
+  "cat": "Misc",
+  "name": "Kid swim kit (goggles, water shoes, float)",
+  "price": 30,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "swim": true,
+   "kid_delight": true
+  },
+  "note": "Only useful near water."
+ },
+ {
+  "id": "dogline",
+  "cat": "Misc",
+  "name": "Long line + stake for the dog",
+  "price": 15,
+  "weight": 2,
+  "bulk": 1,
+  "tags": {
+   "dogline": true
+  },
+  "note": "30 ft of freedom."
+ },
+ {
+  "id": "dogtoy",
+  "cat": "Misc",
+  "name": "Floating dog toy",
+  "price": 8,
+  "weight": 0.5,
+  "bulk": 0.5,
+  "tags": {
+   "dogtoy": true
+  },
+  "note": ""
+ },
+ {
+  "id": "hotdogs",
+  "cat": "Meals",
+  "name": "Hot dogs, buns, a bag of chips",
+  "price": 28,
+  "weight": 8,
+  "bulk": 4,
+  "tags": {
+   "food": 2,
+   "kid_delight": true
+  },
+  "note": "Cooks on anything, including a stick.",
+  "icon": "rations"
+ },
+ {
+  "id": "freeze",
+  "cat": "Meals",
+  "name": "Freeze-dried meals ×6",
+  "price": 66,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "food": 2
+  },
+  "note": "Boiling water, eight minutes, no washing up.",
+  "icon": "rations"
+ },
+ {
+  "id": "breakfast",
+  "cat": "Meals",
+  "name": "Eggs, bacon, bread, coffee",
+  "price": 45,
+  "weight": 9,
+  "bulk": 5,
+  "tags": {
+   "food": 1,
+   "comfort": 1
+  },
+  "note": "Only worth the weight with two burners.",
+  "icon": "cooler"
+ },
+ {
+  "id": "foilpacks",
+  "cat": "Meals",
+  "name": "Vegetables, foil and butter",
+  "price": 24,
+  "weight": 7,
+  "bulk": 3,
+  "tags": {
+   "food": 1
+  },
+  "note": "Goes straight in the coals. Needs a fire.",
+  "icon": "rations"
+ },
+ {
+  "id": "pieirons",
+  "cat": "Meals",
+  "name": "Pie irons, bread and filling",
+  "price": 26,
+  "weight": 5,
+  "bulk": 3,
+  "tags": {
+   "food": 1,
+   "kid_delight": true
+  },
+  "note": "Burnt on the outside every single time.",
+  "icon": "cookkit"
+ },
+ {
+  "id": "snacks",
+  "cat": "Food",
+  "name": "A box of snacks nobody planned",
+  "price": 18,
+  "weight": 4,
+  "bulk": 3,
+  "tags": {
+   "food": 1,
+   "kid_delight": true
+  },
+  "note": "Gone by the second afternoon.",
+  "icon": "rations"
+ },
+ {
+  "id": "dogtreats",
+  "cat": "Food",
+  "name": "Dog food, bowl and a bag of treats",
+  "price": 28,
+  "weight": 7,
+  "bulk": 3,
+  "tags": {
+   "dogfood": true,
+   "comfort": 1
+  },
+  "note": "The treats are the part that matters.",
+  "icon": "dogfood"
+ },
+ {
+  "id": "skillet",
+  "cat": "Cooking",
+  "name": "Cast-iron skillet",
+  "price": 20,
+  "weight": 4,
+  "bulk": 3,
+  "tags": {
+   "cookkit": true
+  },
+  "note": "Cheap, unbreakable, weighs what it weighs.",
+  "icon": "cookkit"
+ },
+ {
+  "id": "dutch",
+  "cat": "Cooking",
+  "name": "Dutch oven + lid lifter",
+  "price": 55,
+  "weight": 12,
+  "bulk": 6,
+  "tags": {
+   "cookkit": true,
+   "cooks_big": true
+  },
+  "note": "Cooks on coals. Heavy as a decision.",
+  "icon": "cookkit"
+ },
+ {
+  "id": "coffee",
+  "cat": "Cooking",
+  "name": "Percolator and real coffee",
+  "price": 22,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "comfort": 1
+  },
+  "note": "Somebody is a different person at seven.",
+  "icon": "stove_can"
+ },
+ {
+  "id": "rod",
+  "cat": "Misc",
+  "name": "Fishing rod and a box of tackle",
+  "price": 48,
+  "weight": 3,
+  "bulk": 3,
+  "tags": {
+   "rod": true
+  },
+  "icon": "hangkit",
+  "note": "Most of fishing is standing there. That is fine."
+ },
+ {
+  "id": "binos",
+  "cat": "Misc",
+  "name": "Binoculars",
+  "price": 60,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "binos": true
+  },
+  "icon": "guidebook",
+  "note": "Turns a brown bird into a specific brown bird."
+ },
+ {
+  "id": "camera",
+  "cat": "Misc",
+  "name": "A camera that takes film",
+  "price": 55,
+  "weight": 2,
+  "bulk": 2,
+  "tags": {
+   "camera": true
+  },
+  "icon": "guidebook",
+  "note": "Twenty-four shots. You find out in a week."
+ },
+ {
+  "id": "notebook",
+  "cat": "Misc",
+  "name": "Notebook and two pencils",
+  "price": 9,
+  "weight": 1,
+  "bulk": 1,
+  "tags": {
+   "notebook": true
+  },
+  "icon": "binder",
+  "note": "Nine dollars. Read again in twenty years."
+ }
+]

@@ -1,0 +1,8 @@
+game/.godot/
+build/
+.render_tmp.png
+__pycache__/
+
+# Scratch: staging tarballs, working screenshots, superseded doc copies.
+Claude outputs/
+*.tgz

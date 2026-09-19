@@ -1,0 +1,24 @@
+{
+ "anims": {
+  "bent": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 1
+  },
+  "ok": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  }
+ },
+ "cols": 1,
+ "frame_h": 16,
+ "frame_w": 16,
+ "pivot": [
+  8.0,
+  13.091168824543143
+ ],
+ "rows": 2
+}

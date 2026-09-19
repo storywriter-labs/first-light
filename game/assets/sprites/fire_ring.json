@@ -1,0 +1,30 @@
+{
+ "anims": {
+  "cold": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  },
+  "lit": {
+   "fps": 1,
+   "frames": 4,
+   "loop": true,
+   "row": 1
+  },
+  "roast": {
+   "fps": 1,
+   "frames": 4,
+   "loop": true,
+   "row": 2
+  }
+ },
+ "cols": 4,
+ "frame_h": 48,
+ "frame_w": 48,
+ "pivot": [
+  24.0,
+  29.091168824543143
+ ],
+ "rows": 3
+}

@@ -1,0 +1,608 @@
+{
+ "_": "Things to do in camp, as data. Camp.gd builds one interactable per entry at its anchor. anchor: map anchor name (first that exists wins). off: pixel offset from it (Camp.gd turns or mirrors it if that lands in water); keep spots 45px+ apart. Unmarked entries get a small name plate from title. phases/weather/needs gate it; once is 'day' or 'trip'. mood is per role and goes through the enthusiasm dial. hard costs reluctant guests extra. Text budget: 2 lines.",
+ "activities": [
+  {
+   "id": "hike_short",
+   "name": "the short loop",
+   "marker": "SHORT",
+   "anchor": [
+    "trail"
+   ],
+   "off": [
+    -110,
+    40
+   ],
+   "phases": [
+    "morning",
+    "afternoon"
+   ],
+   "once": "day",
+   "blocks": [
+    "hike"
+   ],
+   "seconds": 3.0,
+   "minigame": "wait",
+   "title": "the short loop",
+   "sub": "forty minutes, mostly flat",
+   "prompt": "E: walk the short loop",
+   "sub_prompt": "forty minutes. nobody will complain.",
+   "banner": "Forty minutes, a bridge, and back before anyone noticed.",
+   "mood": {
+    "kid": 6,
+    "adult": 6,
+    "dog": 8
+   },
+   "why": {
+    "kid": "a walk that ended before it got boring",
+    "adult": "a walk, and back in time to sit down",
+    "dog": "a walk"
+   }
+  },
+  {
+   "id": "hike_summit",
+   "name": "the summit",
+   "marker": "SUMMIT",
+   "anchor": [
+    "trail"
+   ],
+   "off": [
+    0,
+    72
+   ],
+   "phases": [
+    "morning",
+    "afternoon"
+   ],
+   "once": "trip",
+   "blocks": [
+    "hike"
+   ],
+   "seconds": 6.0,
+   "minigame": "wait",
+   "title": "switchbacks",
+   "sub": "then it opens out, all at once",
+   "prompt": "E: go up to the summit",
+   "sub_prompt": "four hours. it is a real hill.",
+   "banner": "Four hours. At the top, nobody says anything for a minute.",
+   "needs_water": true,
+   "mood": {
+    "kid": 13,
+    "adult": 10,
+    "dog": 11
+   },
+   "why": {
+    "kid": "got to the top first, and said so",
+    "adult": "a view you have to earn",
+    "dog": "four hours of smells"
+   },
+   "hard": 7,
+   "hard_why": "four hours uphill, having been promised a weekend off"
+  },
+  {
+   "id": "hike_falls",
+   "name": "the waterfall",
+   "marker": "FALLS",
+   "anchor": [
+    "trail"
+   ],
+   "off": [
+    110,
+    40
+   ],
+   "phases": [
+    "morning",
+    "afternoon"
+   ],
+   "once": "trip",
+   "blocks": [
+    "hike"
+   ],
+   "seconds": 4.5,
+   "minigame": "wait",
+   "title": "down to the falls",
+   "sub": "you hear it before you see it",
+   "prompt": "E: walk down to the falls",
+   "sub_prompt": "ninety minutes. wet feet, guaranteed.",
+   "banner": "Ninety minutes down, and everyone gets in up to the knees.",
+   "mood": {
+    "kid": 11,
+    "adult": 8,
+    "dog": 10
+   },
+   "why": {
+    "kid": "stood under a waterfall",
+    "adult": "cold water, hot day",
+    "dog": "a whole river"
+   }
+  },
+  {
+   "id": "fish",
+   "name": "fish",
+   "marker": "FISHING",
+   "anchor": [
+    "swim",
+    "water"
+   ],
+   "off": [
+    84,
+    0
+   ],
+   "phases": [
+    "morning",
+    "afternoon",
+    "dusk"
+   ],
+   "weather": [
+    "sun",
+    "partly",
+    "overcast",
+    "rain"
+   ],
+   "needs": [
+    "rod"
+   ],
+   "once": "day",
+   "seconds": 3.5,
+   "minigame": "hold",
+   "title": "hold E — waiting on a fish",
+   "sub": "this is most of fishing",
+   "prompt": "E: put a line in",
+   "sub_prompt": "an hour of nothing, then maybe something.",
+   "banner": "Two small ones, both put back. A third, lost, discussed at length.",
+   "mood": {
+    "kid": 10,
+    "adult": 8,
+    "dog": 3
+   },
+   "why": {
+    "kid": "caught a fish, held it, let it go",
+    "adult": "an hour of not being spoken to",
+    "dog": "watched the water very hard"
+   }
+  },
+  {
+   "id": "skiprocks",
+   "name": "skip rocks",
+   "anchor": [
+    "swim",
+    "water"
+   ],
+   "off": [
+    -84,
+    0
+   ],
+   "phases": [
+    "morning",
+    "afternoon",
+    "dusk"
+   ],
+   "weather": [
+    "sun",
+    "partly",
+    "overcast"
+   ],
+   "once": "day",
+   "seconds": 2.0,
+   "minigame": "wait",
+   "title": "skipping rocks",
+   "sub": "the flat ones are all taken",
+   "prompt": "E: skip rocks",
+   "sub_prompt": "the record is four.",
+   "banner": "The record reaches five and is immediately disputed.",
+   "mood": {
+    "kid": 6,
+    "adult": 4,
+    "dog": 5
+   },
+   "why": {
+    "kid": "five skips, witnessed",
+    "adult": "twenty minutes of throwing rocks in water",
+    "dog": "went in after every one"
+   }
+  },
+  {
+   "id": "cards_play",
+   "name": "a hand of cards",
+   "anchor": [
+    "table"
+   ],
+   "off": [
+    -44,
+    40
+   ],
+   "phases": [
+    "morning",
+    "afternoon",
+    "dusk",
+    "night"
+   ],
+   "needs": [
+    "cards"
+   ],
+   "once": "day",
+   "seconds": 2.5,
+   "minigame": "wait",
+   "title": "cards",
+   "sub": "the rules are re-litigated each round",
+   "prompt": "E: deal a hand",
+   "sub_prompt": "works in any weather. that is the point of it.",
+   "banner": "Six rounds. The rules change twice, both times in someone's favour.",
+   "mood": {
+    "kid": 6,
+    "adult": 5,
+    "dog": 1
+   },
+   "why": {
+    "kid": "won at cards, loudly",
+    "adult": "lost at cards, gracefully",
+    "dog": "slept under the table"
+   }
+  },
+  {
+   "id": "photo",
+   "name": "a picture of everyone",
+   "anchor": [
+    "table"
+   ],
+   "off": [
+    44,
+    40
+   ],
+   "phases": [
+    "morning",
+    "afternoon",
+    "dusk"
+   ],
+   "needs": [
+    "camera"
+   ],
+   "once": "day",
+   "seconds": 1.5,
+   "minigame": "wait",
+   "title": "everyone together, please",
+   "sub": "nobody is looking at the camera",
+   "prompt": "E: get everyone in one picture",
+   "sub_prompt": "this will take longer than it should.",
+   "banner": "Nine attempts. In the good one, two of you are blinking.",
+   "photo": true,
+   "mood": {
+    "kid": 5,
+    "adult": 6,
+    "dog": 2
+   },
+   "why": {
+    "kid": "made a face in every one of them",
+    "adult": "a photo worth keeping, eventually",
+    "dog": "would not sit"
+   }
+  },
+  {
+   "id": "journal",
+   "name": "write the day down",
+   "anchor": [
+    "table"
+   ],
+   "off": [
+    0,
+    48
+   ],
+   "phases": [
+    "dusk",
+    "night"
+   ],
+   "needs": [
+    "notebook"
+   ],
+   "once": "day",
+   "seconds": 2.0,
+   "minigame": "wait",
+   "title": "writing it down",
+   "sub": "before it turns into one long day",
+   "prompt": "E: write the day down",
+   "sub_prompt": "ten minutes, by lantern.",
+   "banner": "Three lines about the weather and one very long one about the raccoon.",
+   "mood": {
+    "kid": 3,
+    "adult": 6
+   },
+   "why": {
+    "kid": "drew the tent, badly",
+    "adult": "ten quiet minutes and a pencil"
+   }
+  },
+  {
+   "id": "birds",
+   "name": "watch the birds",
+   "anchor": [
+    "camp"
+   ],
+   "off": [
+    130,
+    -140
+   ],
+   "phases": [
+    "morning"
+   ],
+   "weather": [
+    "sun",
+    "partly",
+    "overcast"
+   ],
+   "needs": [
+    "binos"
+   ],
+   "once": "day",
+   "seconds": 3.0,
+   "minigame": "hold",
+   "title": "hold E — keep still",
+   "sub": "they come back if nobody moves",
+   "prompt": "E: sit still and watch the birds",
+   "sub_prompt": "first light is when this works.",
+   "banner": "A woodpecker, two jays, and something nobody can agree on.",
+   "mood": {
+    "kid": 4,
+    "adult": 8,
+    "dog": 1
+   },
+   "why": {
+    "kid": "kept still for a whole four minutes",
+    "adult": "a bird nobody could name, at first light",
+    "dog": "was asked to be quiet"
+   }
+  },
+  {
+   "id": "stories",
+   "name": "ghost stories",
+   "anchor": [
+    "fire"
+   ],
+   "off": [
+    -58,
+    -6
+   ],
+   "phases": [
+    "dusk",
+    "night"
+   ],
+   "needs_fire": true,
+   "once": "trip",
+   "seconds": 3.0,
+   "minigame": "wait",
+   "title": "one each, in the dark",
+   "sub": "the worst one wins",
+   "prompt": "E: tell the one about the fire road",
+   "sub_prompt": "somebody is going to regret this at two a.m.",
+   "banner": "The one about the fire road is told badly and lands anyway.",
+   "mood": {
+    "kid": 10,
+    "adult": 5,
+    "dog": -2
+   },
+   "why": {
+    "kid": "terrified, delighted, requests another",
+    "adult": "a good fire and a bad story",
+    "dog": "everyone shouted at once"
+   }
+  },
+  {
+   "id": "songs",
+   "name": "the songs",
+   "anchor": [
+    "fire"
+   ],
+   "off": [
+    58,
+    -6
+   ],
+   "phases": [
+    "dusk",
+    "night"
+   ],
+   "needs_fire": true,
+   "only_guest": "nan",
+   "once": "trip",
+   "seconds": 3.0,
+   "minigame": "wait",
+   "title": "all the verses",
+   "sub": "there are more than anyone expected",
+   "prompt": "E: let Nan start the singing",
+   "sub_prompt": "she knows every verse. every one.",
+   "banner": "Nan knows verses four through nine. Nobody else knew there were nine.",
+   "mood": {
+    "kid": 8,
+    "adult": 9,
+    "dog": 3
+   },
+   "why": {
+    "kid": "learned a song with nine verses",
+    "adult": "songs by a fire, and no phone signal",
+    "dog": "howled along, roughly in key"
+   }
+  },
+  {
+   "id": "tentfort",
+   "name": "a fort in the tent",
+   "anchor": [
+    "camp"
+   ],
+   "off": [
+    -66,
+    -58
+   ],
+   "phases": [
+    "afternoon",
+    "dusk"
+   ],
+   "weather": [
+    "rain",
+    "storm"
+   ],
+   "needs_role": "kid",
+   "needs_tent": true,
+   "once": "day",
+   "seconds": 2.5,
+   "minigame": "wait",
+   "title": "everything gets rearranged",
+   "sub": "the sleeping bags are now walls",
+   "prompt": "E: build a fort in the tent",
+   "sub_prompt": "the rain is good for exactly one thing.",
+   "banner": "The bags become walls. Entry requires a password by four o'clock.",
+   "mood": {
+    "kid": 9,
+    "adult": 3,
+    "dog": 4
+   },
+   "why": {
+    "kid": "a fort, a password, and a rule about shoes",
+    "adult": "a bored child, occupied",
+    "dog": "admitted to the fort"
+   }
+  },
+  {
+   "id": "puddles",
+   "name": "out in it anyway",
+   "anchor": [
+    "camp"
+   ],
+   "off": [
+    -116,
+    156
+   ],
+   "phases": [
+    "morning",
+    "afternoon"
+   ],
+   "weather": [
+    "rain",
+    "storm"
+   ],
+   "needs_tag": {
+    "raingear": 2
+   },
+   "once": "day",
+   "seconds": 3.0,
+   "minigame": "wait",
+   "title": "out in it",
+   "sub": "dry inside the jackets, which is the whole trick",
+   "prompt": "E: go out in the rain on purpose",
+   "sub_prompt": "the jackets are the reason this is fun.",
+   "banner": "An hour in the rain, dry inside the jackets. The trip turns around here.",
+   "mood": {
+    "kid": 9,
+    "adult": 5,
+    "dog": 10
+   },
+   "why": {
+    "kid": "every puddle on the loop road",
+    "adult": "rain, and staying dry in it",
+    "dog": "rain, mud, and no rules about either"
+   }
+  },
+  {
+   "id": "nighthike",
+   "name": "a walk in the dark",
+   "anchor": [
+    "camp"
+   ],
+   "off": [
+    200,
+    112
+   ],
+   "phases": [
+    "night"
+   ],
+   "weather": [
+    "sun",
+    "partly",
+    "overcast"
+   ],
+   "needs_tag": {
+    "light": 1
+   },
+   "once": "trip",
+   "seconds": 3.5,
+   "minigame": "wait",
+   "title": "to the end of the loop and back",
+   "sub": "headlamps off for the last hundred yards",
+   "prompt": "E: walk the loop road in the dark",
+   "sub_prompt": "headlamps off at the end, if anyone is brave.",
+   "banner": "Headlamps off at the turn. It takes a full minute to see anything at all.",
+   "mood": {
+    "kid": 10,
+    "adult": 6,
+    "dog": 6
+   },
+   "why": {
+    "kid": "walked in the dark with the light off",
+    "adult": "your eyes do adjust, eventually",
+    "dog": "a walk, at a strange hour"
+   }
+  },
+  {
+   "id": "moths",
+   "name": "the lantern and a sheet",
+   "anchor": [
+    "table"
+   ],
+   "off": [
+    0,
+    -54
+   ],
+   "phases": [
+    "night"
+   ],
+   "needs": [
+    "lantern"
+   ],
+   "once": "trip",
+   "seconds": 3.0,
+   "minigame": "wait",
+   "title": "waiting for what turns up",
+   "sub": "it starts slowly and then it doesn't",
+   "prompt": "E: hang the lantern over a sheet",
+   "sub_prompt": "a cheap trick that works every time.",
+   "banner": "Four kinds of moth, a beetle the size of a thumb, and one enormous mystery.",
+   "mood": {
+    "kid": 9,
+    "adult": 5
+   },
+   "why": {
+    "kid": "a beetle the size of a thumb",
+    "adult": "a good trick, cheaply done"
+   }
+  },
+  {
+   "id": "rangertalk",
+   "name": "the ranger talk",
+   "marker": "RANGER TALK",
+   "anchor": [
+    "store"
+   ],
+   "off": [
+    124,
+    10
+   ],
+   "phases": [
+    "dusk"
+   ],
+   "once": "trip",
+   "seconds": 3.5,
+   "minigame": "wait",
+   "title": "the evening programme",
+   "sub": "folding chairs and a laminated owl",
+   "prompt": "E: sit in on the ranger talk",
+   "sub_prompt": "half an hour. there is a laminated owl.",
+   "banner": "Half an hour on owls. The laminated one gets passed around twice.",
+   "mood": {
+    "kid": 7,
+    "adult": 7,
+    "dog": -1
+   },
+   "why": {
+    "kid": "held a real owl feather",
+    "adult": "learned why the pines all lean",
+    "dog": "made to sit still among strangers"
+   }
+  }
+ ]
+}

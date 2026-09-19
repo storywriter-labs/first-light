@@ -1,0 +1,18 @@
+{
+ "anims": {
+  "sway": {
+   "fps": 1,
+   "frames": 2,
+   "loop": true,
+   "row": 0
+  }
+ },
+ "cols": 2,
+ "frame_h": 128,
+ "frame_w": 128,
+ "pivot": [
+  64.0,
+  97.94112549695429
+ ],
+ "rows": 1
+}

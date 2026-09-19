@@ -1,0 +1,18 @@
+{
+ "anims": {
+  "idle": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  }
+ },
+ "cols": 1,
+ "frame_h": 128,
+ "frame_w": 96,
+ "pivot": [
+  48.0,
+  108.12346314604056
+ ],
+ "rows": 1
+}

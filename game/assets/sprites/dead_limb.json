@@ -1,0 +1,24 @@
+{
+ "anims": {
+  "fallen": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 1
+  },
+  "hanging": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  }
+ },
+ "cols": 1,
+ "frame_h": 128,
+ "frame_w": 128,
+ "pivot": [
+  64.0,
+  101.33523804664972
+ ],
+ "rows": 2
+}

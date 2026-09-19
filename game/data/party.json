@@ -1,0 +1,213 @@
+{
+ "_": "Patch is the player. The guests are picked per trip; enthusiasm scales how hard each one reacts. Text budget: 2 lines.",
+ "budget": 1000,
+ "hero": {
+  "id": "patch",
+  "name": "Patch",
+  "sprite": "you",
+  "portrait": "you",
+  "blurb": "Plans other people's camping trips. Has never once been talked out of one."
+ },
+ "roles": ["kid", "adult", "dog"],
+ "role_weight": {"kid": 0.4, "adult": 0.4, "dog": 0.2},
+ "roster": [
+  {
+   "id": "juno",
+   "name": "Juno",
+   "role": "kid",
+   "enthusiasm": 78,
+   "speed": 88,
+   "sprite": "juno",
+   "portrait": "juno",
+   "tint": "#ffffff",
+   "face": "🧒",
+   "mood": 60,
+   "role_line": "nine, opinionated",
+   "wants": "a swimming hole, marshmallows, short walks",
+   "hates": "long hikes, rain, being bored"
+  },
+  {
+   "id": "wren",
+   "name": "Wren",
+   "role": "kid",
+   "enthusiasm": 94,
+   "speed": 96,
+   "sprite": "juno",
+   "portrait": "juno",
+   "tint": "#ffd9a8",
+   "face": "🧒",
+   "mood": 72,
+   "role_line": "seven, and in favour of all of it",
+   "wants": "every rock, the dark, staying up",
+   "hates": "bedtime, the car, being carried"
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "role": "kid",
+   "enthusiasm": 20,
+   "speed": 74,
+   "sprite": "juno",
+   "portrait": "juno",
+   "tint": "#a4bcdc",
+   "face": "🧒",
+   "mood": 44,
+   "role_line": "twelve, brought a handheld and no coat",
+   "wants": "signal, a mattress, Sunday",
+   "hates": "hiking, bugs, the word nature"
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "role": "adult",
+   "enthusiasm": 38,
+   "speed": 52,
+   "sprite": "marcus",
+   "portrait": "marcus",
+   "tint": "#ffffff",
+   "face": "🧔",
+   "mood": 56,
+   "role_line": "the friend who likes beds",
+   "wants": "a real sleeping pad, hot food, shade",
+   "hates": "bugs, damp, sleeping on rock"
+  },
+  {
+   "id": "nan",
+   "name": "Nan",
+   "role": "adult",
+   "enthusiasm": 96,
+   "speed": 48,
+   "sprite": "marcus",
+   "portrait": "marcus",
+   "tint": "#dcc8a4",
+   "face": "🧓",
+   "mood": 70,
+   "role_line": "your aunt; has camped every summer since 1974",
+   "wants": "a fire, a chair, an early start",
+   "hates": "fuss, gadgets, a late breakfast"
+  },
+  {
+   "id": "theo",
+   "name": "Theo",
+   "role": "adult",
+   "enthusiasm": 66,
+   "speed": 60,
+   "sprite": "marcus",
+   "portrait": "marcus",
+   "tint": "#a8d8b4",
+   "face": "🧑",
+   "mood": 60,
+   "role_line": "first time out, cheerfully out of his depth",
+   "wants": "to be told what to do next",
+   "hates": "nothing yet; give it a night"
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "role": "adult",
+   "enthusiasm": 32,
+   "speed": 54,
+   "sprite": "marcus",
+   "portrait": "marcus",
+   "tint": "#e4a8c0",
+   "face": "🧑",
+   "mood": 54,
+   "role_line": "came for a weekend off, not for a tent",
+   "wants": "coffee, shade, somewhere flat to sit",
+   "hates": "damp, mosquitoes, anything before eight"
+  },
+  {
+   "id": "biscuit",
+   "name": "Biscuit",
+   "role": "dog",
+   "enthusiasm": 90,
+   "speed": 120,
+   "sprite": "biscuit",
+   "portrait": "biscuit",
+   "tint": "#ffffff",
+   "face": "🐕",
+   "mood": 68,
+   "role_line": "dog, 60 lb, no impulse control",
+   "wants": "water to get into, a long line, dinner on time",
+   "hates": "being tied to a picnic table, thunder"
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "role": "dog",
+   "enthusiasm": 44,
+   "speed": 70,
+   "sprite": "biscuit",
+   "portrait": "biscuit",
+   "tint": "#ccb490",
+   "face": "🐕",
+   "mood": 62,
+   "role_line": "beagle, elderly, sleeps in the car on principle",
+   "wants": "a warm spot, dinner early, short walks",
+   "hates": "water, rain, being lifted into anything"
+  }
+ ],
+ "parties": [
+  {
+   "id": "usual",
+   "name": "The usual three",
+   "guests": ["juno", "marcus", "biscuit"],
+   "blurb": "A kid with opinions, a friend who likes beds, and a dog. The trip you know."
+  },
+  {
+   "id": "allin",
+   "name": "Everyone's already in the car",
+   "guests": ["wren", "nan", "biscuit"],
+   "blurb": "Nobody needs convincing. Easy to please, hard to tire out."
+  },
+  {
+   "id": "hardsell",
+   "name": "The hard sell",
+   "guests": ["dash", "priya", "olive"],
+   "blurb": "Three people who would rather be indoors. Comfort is the whole game."
+  },
+  {
+   "id": "firsts",
+   "name": "First timers",
+   "guests": ["wren", "theo"],
+   "blurb": "Keen and clueless, and no dog to blame things on."
+  },
+  {
+   "id": "nan",
+   "name": "Aunt Nan's rules",
+   "guests": ["juno", "nan", "olive"],
+   "blurb": "One veteran, one kid, one dog who wants this over with."
+  }
+ ],
+ "info": [
+  {
+   "id": "guide",
+   "name": "Regional guidebook",
+   "price": 40,
+   "reveals": [
+    "terrain",
+    "hazard"
+   ],
+   "blurb": "Site-by-site notes: what the ground is like and what the listing leaves out."
+  },
+  {
+   "id": "forum",
+   "name": "Trip-report forum, one month",
+   "price": 15,
+   "reveals": [
+    "bugs",
+    "neighbors"
+   ],
+   "blurb": "Recent reports on bugs and who else is there."
+  },
+  {
+   "id": "ranger",
+   "name": "Call the ranger station",
+   "price": 0,
+   "reveals": [
+    "hint"
+   ],
+   "blurb": "A person who has been there, in a hurry."
+  }
+ ]
+}

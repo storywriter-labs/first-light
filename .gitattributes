@@ -1,0 +1,6 @@
+# The repo is authored LF; calathea is Windows, so pin it rather than let
+# core.autocrlf decide and land a whole-tree line-ending commit later.
+* text=auto eol=lf
+
+# Generated art and screenshots: binary, never diffed or merged.
+*.png binary

@@ -1,0 +1,274 @@
+[
+ {
+  "id": "millers",
+  "name": "Miller's Bend Campground",
+  "tag": "Easy · drive-in",
+  "price": 32,
+  "driveIn": true,
+  "desc": "Riverside loop of 24 sites on the East Fork. Vault toilets, potable spigots, ranger kiosk at the gate. Firewood sold at the kiosk ($8).",
+  "forecast": [
+   {
+    "sky": "sun",
+    "rain": 5
+   },
+   {
+    "sky": "sun",
+    "rain": 10
+   },
+   {
+    "sky": "partly",
+    "rain": 20
+   }
+  ],
+  "reviews": [
+   {
+    "by": "Dale R.",
+    "stars": 1,
+    "text": "They charge for FIREWOOD now. Used to be free. Also the river is lower than it was in 1994. Disgrace."
+   },
+   {
+    "by": "kmn_82",
+    "stars": 4,
+    "text": "Nice place, would come back."
+   },
+   {
+    "by": "Priya S.",
+    "stars": 4,
+    "text": "Sites 12–20 are right on the water and the shallows are perfect for kids. Bring bug spray — the mosquitoes at dusk are not a joke. Some sites are close to the vault toilet, choose carefully."
+   }
+  ],
+  "capacity": {
+   "weight": 140,
+   "bulk": 70
+  },
+  "hidden": {
+   "terrain": "flat",
+   "water": "river, 50 ft",
+   "swim": true,
+   "shade": "patchy",
+   "bugs": "high (mosquitoes at dusk)",
+   "neighbors": "close, families",
+   "hazard": "your site is downwind of the vault toilet",
+   "wildlife": "raccoon",
+   "lowTemp": 54,
+   "fires": true,
+   "gatherWood": false,
+   "store": true,
+   "showers": false,
+   "hint": "\"Bring bug spray. And keep the cooler shut, the raccoons here have hands.\"",
+   "short": {
+    "terrain": "flat",
+    "hazard": "vault toilet upwind",
+    "bugs": "high",
+    "neighbors": "close, families",
+    "shade": "patchy",
+    "wildlife": "raccoons",
+    "water": "river, 50 ft"
+   }
+  }
+ },
+ {
+  "id": "hollow",
+  "name": "Hollow Pine Backcountry Site",
+  "tag": "Remote · 4-mile hike in",
+  "price": 0,
+  "driveIn": false,
+  "desc": "Free dispersed site above Hollow Creek. No facilities, no water, no cell. Fire ring exists. Everything you want, you carry.",
+  "forecast": [
+   {
+    "sky": "rain",
+    "rain": 70
+   },
+   {
+    "sky": "rain",
+    "rain": 60
+   },
+   {
+    "sky": "sun",
+    "rain": 10
+   }
+  ],
+  "reviews": [
+   {
+    "by": "FreeMan1776",
+    "stars": 1,
+    "text": "The government closed the lower fire road and will not say why. Draw your own conclusions."
+   },
+   {
+    "by": "t.ng",
+    "stars": 5,
+    "text": "Quiet. Very quiet."
+   },
+   {
+    "by": "Ellen M.",
+    "stars": 4,
+    "text": "The flat spot beside the creek looks perfect but the creek comes up a foot in any real rain. Camp on the bench above it. Hang your food, there is a bear that works this drainage."
+   }
+  ],
+  "capacity": {
+   "weight": 48,
+   "bulk": 26
+  },
+  "hidden": {
+   "terrain": "sloped (one flat spot, by the creek)",
+   "water": "creek, 400 ft, must treat",
+   "swim": false,
+   "shade": "full",
+   "bugs": "low",
+   "neighbors": "none",
+   "hazard": "dead limb over the flat spot; creek floods in rain",
+   "wildlife": "bear",
+   "lowTemp": 39,
+   "fires": true,
+   "gatherWood": true,
+   "store": false,
+   "showers": false,
+   "hint": "\"It's bear-active this month. Nights are cold up there even in summer. Sign the trailhead register.\"",
+   "short": {
+    "terrain": "sloped",
+    "hazard": "dead limb, flooding",
+    "bugs": "low",
+    "neighbors": "none",
+    "shade": "full",
+    "wildlife": "bear",
+    "water": "creek, must treat"
+   }
+  }
+ },
+ {
+  "id": "cedar",
+  "name": "Cedar Knoll State Park",
+  "tag": "Moderate · drive-in",
+  "price": 58,
+  "driveIn": true,
+  "desc": "Wooded loop on the knoll above Cedar Lake. Flush toilets, potable water. Swim beach a half-mile down the lake trail.",
+  "forecast": [
+   {
+    "sky": "partly",
+    "rain": 20
+   },
+   {
+    "sky": "sun",
+    "rain": 10
+   },
+   {
+    "sky": "storm",
+    "rain": 50
+   }
+  ],
+  "reviews": [
+   {
+    "by": "BigTruckMike",
+    "stars": 1,
+    "text": "Ranger made me move my truck off the grass. Never again."
+   },
+   {
+    "by": "anon",
+    "stars": 3,
+    "text": "Pretty. Cedar-y."
+   },
+   {
+    "by": "J. Okafor",
+    "stars": 4,
+    "text": "The ground is bedrock under an inch of duff — stakes bend, thin pads lose. Bring a thick pad. Afternoon storms roll in off the lake fast, tie everything down. Beach is worth the walk."
+   }
+  ],
+  "capacity": {
+   "weight": 140,
+   "bulk": 70
+  },
+  "hidden": {
+   "terrain": "rocky (bedrock under duff)",
+   "water": "spigot, 200 ft; lake ½ mi",
+   "swim": true,
+   "shade": "full",
+   "bugs": "moderate",
+   "neighbors": "moderate, one loop over",
+   "hazard": "afternoon wind and lightning off the lake",
+   "wildlife": "bear and raccoon",
+   "lowTemp": 50,
+   "fires": true,
+   "gatherWood": false,
+   "store": true,
+   "showers": true,
+   "hint": "\"Storms come up fast off the lake. Use the bear boxes at the loop, we've had raccoons open coolers this week.\"",
+   "short": {
+    "terrain": "rocky, bedrock",
+    "hazard": "storms off the lake",
+    "bugs": "moderate",
+    "neighbors": "one loop over",
+    "shade": "full",
+    "wildlife": "bear + raccoon",
+    "water": "spigot, 200 ft"
+   }
+  }
+ },
+ {
+  "id": "lakeshore",
+  "name": "Lakeshore Resort Campground",
+  "tag": "Easy · drive-in, full hookups",
+  "price": 110,
+  "driveIn": true,
+  "desc": "Lakefront sites with water and electric, hot showers, camp store, sandy beach with a roped swim area. Quiet hours 10pm.",
+  "forecast": [
+   {
+    "sky": "sun",
+    "rain": 0
+   },
+   {
+    "sky": "sun",
+    "rain": 0
+   },
+   {
+    "sky": "sun",
+    "rain": 5
+   }
+  ],
+  "reviews": [
+   {
+    "by": "Gary_and_Linda",
+    "stars": 1,
+    "text": "WiFi went down TWICE. What exactly am I paying for."
+   },
+   {
+    "by": "mbf",
+    "stars": 4,
+    "text": "Clean bathrooms."
+   },
+   {
+    "by": "Dana W.",
+    "stars": 3,
+    "text": "It's a parking lot with a beach. The kids will be in heaven; you will hear your neighbor's TV through their RV wall. There is no shade at all, bring a canopy."
+   }
+  ],
+  "capacity": {
+   "weight": 140,
+   "bulk": 70
+  },
+  "hidden": {
+   "terrain": "flat (gravel pad)",
+   "water": "lake beach, 100 ft",
+   "swim": true,
+   "shade": "none",
+   "bugs": "low",
+   "neighbors": "very close, RVs and generators",
+   "hazard": "full sun all day, generator noise until quiet hours",
+   "wildlife": "raccoon",
+   "lowTemp": 58,
+   "fires": true,
+   "gatherWood": false,
+   "store": true,
+   "showers": true,
+   "hint": "\"Full this weekend. Store closes at eight. Generators are allowed till ten.\"",
+   "short": {
+    "terrain": "flat gravel",
+    "hazard": "no shade, generators",
+    "bugs": "low",
+    "neighbors": "very close, RVs",
+    "shade": "none",
+    "wildlife": "raccoons",
+    "water": "lake beach, 100 ft"
+   }
+  }
+ }
+]

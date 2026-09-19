@@ -1,0 +1,29 @@
+{
+ "_": "Tunables. Seconds per phase (daytime is 2.5x the original 34/50/36; day_stretch spaces the scripted daytime beats to match), movement, minigame windows. Guest speeds live in party.json. Text budget: 2 lines.",
+ "phase_seconds": {
+  "morning": 85,
+  "afternoon": 125,
+  "dusk": 90,
+  "night": 42
+ },
+ "day_stretch": 2.5,
+ "player_speed": 78,
+ "raccoon_speed": 96,
+ "bear_speed": 26,
+ "surprise_chance": 0.3,
+ "stake_green": {
+  "flat": 0.3,
+  "sloped": 0.26,
+  "rocky": 0.1,
+  "gravel": 0.34
+ },
+ "stake_sweep_seconds": 1.1,
+ "smores_seconds": 10,
+ "filter_hold_seconds": 3.0,
+ "tablet_wait_seconds": 5.0,
+ "big_tag": 6,
+ "scanlines": false,
+ "enthusiasm_swing": 0.6,
+ "activity_falloff": 0.18,
+ "activity_floor": 0.3
+}

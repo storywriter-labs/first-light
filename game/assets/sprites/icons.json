@@ -1,0 +1,282 @@
+{
+ "anims": {
+  "bag_3s": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 9
+  },
+  "bag_sum": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 8
+  },
+  "bearcan": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 34
+  },
+  "binder": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 41
+  },
+  "blanket": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 11
+  },
+  "bugkit": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 31
+  },
+  "canopy": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 4
+  },
+  "cards": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 36
+  },
+  "chairs": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 29
+  },
+  "cookkit": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 14
+  },
+  "cooler": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 18
+  },
+  "cot": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 7
+  },
+  "dogfood": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 20
+  },
+  "dogline": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 38
+  },
+  "dogtoy": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 39
+  },
+  "earplugs": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 32
+  },
+  "filter": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 21
+  },
+  "firestart": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 16
+  },
+  "firewood": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 15
+  },
+  "firstaid": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 33
+  },
+  "footprint": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 3
+  },
+  "guidebook": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 40
+  },
+  "hammock": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 30
+  },
+  "hangkit": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 35
+  },
+  "headlamps": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 27
+  },
+  "jugs": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 23
+  },
+  "lantern": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 28
+  },
+  "layers": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 26
+  },
+  "mallows": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 19
+  },
+  "money": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 43
+  },
+  "pad_air": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 6
+  },
+  "pad_foam": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 5
+  },
+  "phone": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 42
+  },
+  "pillows": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 10
+  },
+  "ponchos": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 25
+  },
+  "rainjackets": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 24
+  },
+  "rations": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 17
+  },
+  "stove_2b": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 13
+  },
+  "stove_can": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 12
+  },
+  "swimkit": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 37
+  },
+  "tabs": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 22
+  },
+  "tarp": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  },
+  "tent_3s": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 2
+  },
+  "tent_bud": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 1
+  },
+  "water": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 44
+  }
+ },
+ "cols": 1,
+ "frame_h": 16,
+ "frame_w": 16,
+ "pivot": [
+  8.0,
+  13.939696961967
+ ],
+ "rows": 45
+}

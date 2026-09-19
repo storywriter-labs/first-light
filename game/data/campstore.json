@@ -1,0 +1,89 @@
+{
+ "_": "What the camp store stocks. Marked up, always open, one of each per trip. 'grants' adds a gear id so the rest of the rules just work. Text budget: 2 lines.",
+ "stock": [
+  {
+   "id": "cs_hotdogs",
+   "name": "Hot dogs and buns",
+   "price": 16,
+   "icon": "rations",
+   "grants": "hotdogs",
+   "note": "A racket. Cooks on a stick, which is the point."
+  },
+  {
+   "id": "cs_mallows",
+   "name": "Marshmallow kit",
+   "price": 10,
+   "icon": "mallows",
+   "grants": "mallows",
+   "note": "Marshmallows, chocolate, a box of graham crackers."
+  },
+  {
+   "id": "cs_wood",
+   "name": "Firewood, one bundle",
+   "price": 12,
+   "icon": "firewood",
+   "wood": 2,
+   "note": "Split, dry, and stacked by the door."
+  },
+  {
+   "id": "cs_pot",
+   "name": "A pot and two forks",
+   "price": 30,
+   "icon": "cookkit",
+   "grants": "cookkit",
+   "needs_missing": "cookkit",
+   "note": "Thin aluminium. Twice what it's worth. Cooks."
+  },
+  {
+   "id": "cs_stove",
+   "name": "The last camp stove on the shelf",
+   "price": 60,
+   "icon": "stove_can",
+   "grants": "stove_can",
+   "needs_missing": "stove",
+   "note": "Dusty box, one fuel can taped to it."
+  },
+  {
+   "id": "cs_spray",
+   "name": "Bug spray",
+   "price": 14,
+   "icon": "bugkit",
+   "grants": "bugkit",
+   "needs_missing": "bugkit",
+   "note": "The strong kind. Melts plastic, allegedly."
+  },
+  {
+   "id": "cs_treats",
+   "name": "Dog biscuits",
+   "price": 9,
+   "icon": "dogfood",
+   "grants": "dogfood",
+   "needs_role": "dog",
+   "note": "Sold one at a time from a jar on the counter."
+  },
+  {
+   "id": "cs_coffee",
+   "name": "Coffee, the bad kind",
+   "price": 6,
+   "icon": "stove_can",
+   "mood": {
+    "adult": 3
+   },
+   "why": "coffee, bad, hot, at seven in the morning",
+   "note": "Instant, in a tin. Nobody will admit to wanting it."
+  },
+  {
+   "id": "cs_ice",
+   "name": "A bag of ice",
+   "price": 8,
+   "icon": "cooler",
+   "needs_gear": "cooler",
+   "mood": {
+    "adult": 3,
+    "kid": 1
+   },
+   "why": "the cooler brought back from the dead",
+   "note": "The milk gets another day out of this."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "anims": {
+  "collapsed": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 2
+  },
+  "packed": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 0
+  },
+  "pitched": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 1
+  },
+  "wet": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 3
+  },
+  "wet_collapsed": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 4
+  }
+ },
+ "cols": 1,
+ "frame_h": 96,
+ "frame_w": 96,
+ "pivot": [
+  48.0,
+  56.48528137423857
+ ],
+ "rows": 5
+}

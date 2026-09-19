@@ -1,0 +1,156 @@
+{
+ "anims": {
+  "carry": {
+   "fps": 4,
+   "frames": 1,
+   "loop": true,
+   "row": 10
+  },
+  "cheer": {
+   "fps": 4,
+   "frames": 2,
+   "loop": true,
+   "row": 13
+  },
+  "idle_e": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "mirror": true,
+   "row": 5
+  },
+  "idle_n": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "row": 9
+  },
+  "idle_ne": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "mirror": true,
+   "row": 7
+  },
+  "idle_nw": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "row": 7
+  },
+  "idle_s": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "row": 1
+  },
+  "idle_se": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "mirror": true,
+   "row": 3
+  },
+  "idle_sw": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "row": 3
+  },
+  "idle_w": {
+   "fps": 2,
+   "frames": 2,
+   "loop": true,
+   "row": 5
+  },
+  "lie_table": {
+   "fps": 4,
+   "frames": 1,
+   "loop": true,
+   "row": 14
+  },
+  "roast": {
+   "fps": 4,
+   "frames": 2,
+   "loop": true,
+   "row": 12
+  },
+  "sit": {
+   "fps": 4,
+   "frames": 1,
+   "loop": true,
+   "row": 11
+  },
+  "sleep": {
+   "fps": 1,
+   "frames": 1,
+   "loop": true,
+   "row": 15
+  },
+  "toss": {
+   "fps": 3,
+   "frames": 2,
+   "loop": true,
+   "row": 16
+  },
+  "walk_e": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "mirror": true,
+   "row": 4
+  },
+  "walk_n": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "row": 8
+  },
+  "walk_ne": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "mirror": true,
+   "row": 6
+  },
+  "walk_nw": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "row": 6
+  },
+  "walk_s": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "row": 0
+  },
+  "walk_se": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "mirror": true,
+   "row": 2
+  },
+  "walk_sw": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "row": 2
+  },
+  "walk_w": {
+   "fps": 12,
+   "frames": 4,
+   "loop": true,
+   "row": 4
+  }
+ },
+ "cols": 4,
+ "frame_h": 64,
+ "frame_w": 64,
+ "pivot": [
+  32.0,
+  40.48528137423857
+ ],
+ "rows": 17
+}
