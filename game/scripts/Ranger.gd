@@ -10,7 +10,10 @@ extends Control
 ##
 ## Left/Right pages the four listings; Down drops to the counter and Left/Right
 ## walks it; E confirms. Guests is the difficulty dial: the same site is a
-## different trip depending on who Patch talked into coming.
+## different trip depending on who Patch talked into coming. GUESTS opens the
+## guest sheet over the card: a row of quick picks (the pre-made parties) and
+## one row per role slot, same zoning -- Up/Down picks the row, Left/Right
+## picks who, E closes.
 
 const RACK_H := 68
 const CARD_Y := 18
@@ -33,8 +36,10 @@ const REVEAL_WORD := {"terrain": "ground", "hazard": "hazard", "bugs": "bugs",
 var page := 0
 var cursor := 5          # the counter starts on BOOK IT
 var zone := 0            # 0 = paging the listings, 1 = walking the counter
-var party_page := 0
 var reviews_open := false
+var picker_open := false
+var pick_row := 0        # 0 = quick picks, then one row per role in Game.ROLES
+var quick_i := 0         # the quick pick last shown, for paging from a hand-built party
 var card: PanelContainer
 var body: VBoxContainer
 var rack: HBoxContainer
@@ -171,8 +176,9 @@ func _left_column(s: Dictionary) -> Control:
 	v.add_child(_gap(3))
 	v.add_child(_wrapped(String(s["desc"]), LEFT_W, "paper", 3))
 	v.add_child(_gap(4))
-	var pr: Dictionary = Game.PARTIES[party_page]
-	v.add_child(UI.label("GOING WITH YOU — %s" % String(pr["name"]).to_upper(), "sun"))
+	v.add_child(UI.label("GOING WITH YOU — %s" % _party_name().to_upper(), "sun"))
+	if Game.PARTY.is_empty():
+		v.add_child(UI.label("· GUESTS, below, to invite someone", "fog"))
 	for g in Game.PARTY:
 		# the enthusiasm word is the difficulty dial, so it never gets clipped
 		var row := HBoxContainer.new()
@@ -366,8 +372,8 @@ func _build_rack(s: Dictionary) -> void:
 		c.queue_free()
 	rack_buttons.clear()
 	var price := int(s["price"]) * 3
-	_button("guests", "cards", "GUESTS", String(Game.PARTIES[party_page]["name"]),
-		Game.enthusiasm_word(Game.party_enthusiasm()))
+	_button("guests", "cards", "GUESTS", _party_name(),
+		"" if Game.PARTY.is_empty() else Game.enthusiasm_word(Game.party_enthusiasm()))
 	var total := 0
 	for r in s["reviews"]:
 		total += int(r["stars"])
@@ -410,7 +416,13 @@ func _button(id: String, icon_name: String, title: String, sub: String, foot: St
 
 func _book_button(cost: int, afford: bool) -> void:
 	## Set apart on purpose: the other five change what you are looking at,
-	## this one spends the money and starts the trip.
+	## this one spends the money and starts the trip. A trip needs a guest:
+	## Patch's job is other people's camping.
+	var why := ""
+	if Game.PARTY.is_empty():
+		why = "invite someone first"
+	elif not afford:
+		why = "can't afford that"
 	rack.add_child(_spacer(4))
 	var p := UI.panel("panel", 4)
 	p.custom_minimum_size = Vector2(BOOK_W, RACK_H - PAD * 2)
@@ -421,12 +433,12 @@ func _book_button(cost: int, afford: bool) -> void:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	p.add_child(v)
 	for pair in [["BOOK IT", "ink", UI.BIG],
-			[Game.money(cost) + " · 3 nights" if afford else "can't afford that", "bark", UI.FONT_SIZE]]:
+			[Game.money(cost) + " · 3 nights" if why == "" else why, "bark", UI.FONT_SIZE]]:
 		var l := UI.clipped(UI.label(pair[0], pair[1], false, pair[2]))
 		l.set_meta("tone", pair[1])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(l)
-	if not afford:
+	if why != "":
 		p.modulate = Color(1, 1, 1, 0.55)
 	rack.add_child(p)
 	rack_buttons.append(p)
@@ -477,12 +489,191 @@ func _toggle_reviews() -> void:
 		v.add_child(_gap(4))
 
 
+# ---------------------------------------------------------------- guests
+
+func _party_name() -> String:
+	if Game.PARTY.is_empty():
+		return "nobody yet"
+	for pr in Game.PARTIES:
+		if pr["id"] == Game.party_id:
+			return String(pr["name"])
+	return "your pick"
+
+
+func _toggle_picker() -> void:
+	picker_open = not picker_open
+	overlay.visible = picker_open
+	if picker_open:
+		pick_row = 0
+		for i in Game.PARTIES.size():
+			if Game.PARTIES[i]["id"] == Game.party_id:
+				quick_i = i
+		_refresh()
+		_draw_picker()
+	else:
+		for c in overlay.get_children():
+			c.queue_free()
+		_refresh()
+
+
+func _picker_move(d: int) -> void:
+	## Left/Right on the selected row. Quick picks replace the whole party;
+	## a role row cycles that slot through nobody and every guest of the role.
+	if pick_row == 0:
+		if Game.party_id != "":
+			quick_i = (quick_i + d + Game.PARTIES.size()) % Game.PARTIES.size()
+		elif d < 0:
+			# from a hand-built party, Right lands on the quick pick last shown
+			# and Left on the one before it
+			quick_i = (quick_i - 1 + Game.PARTIES.size()) % Game.PARTIES.size()
+		Game.set_party(Game.PARTIES[quick_i]["guests"])
+	else:
+		var role: String = Game.ROLES[pick_row - 1]
+		var opts: Array = Game.role_options(role)
+		var i := opts.find(Game.rid(role))
+		Game.set_role(role, String(opts[(i + d + opts.size()) % opts.size()]))
+	_refresh()          # the card and counter under the sheet follow the party
+	_draw_picker()
+
+
+func _draw_picker() -> void:
+	for c in overlay.get_children():
+		c.queue_free()
+	var inner := int(overlay.size.x) - 16
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	overlay.add_child(v)
+	var head := HBoxContainer.new()
+	head.add_child(UI.label("WHO'S COMING", "sun", false, UI.BIG))
+	head.add_child(_spacer(0, true))
+	head.add_child(UI.label("↑↓ row   ←→ who   E done", "raccoon"))
+	v.add_child(head)
+	v.add_child(_gap(8))
+
+	# quick picks
+	var sel := pick_row == 0
+	var made := Game.party_id != ""
+	var pr: Dictionary = Game.PARTIES[quick_i]
+	v.add_child(_pick_line("QUICK PICK", null, String(pr["name"]) if made else "hand-picked",
+		"%d/%d" % [quick_i + 1, Game.PARTIES.size()] if made else "", "", -1, sel, inner))
+	var blurb := String(pr["blurb"]) if made else "Left or Right for the pre-made parties."
+	v.add_child(_pick_sub(blurb, inner))
+	v.add_child(_gap(8))
+
+	# one row per role
+	for ri in Game.ROLES.size():
+		var role: String = Game.ROLES[ri]
+		var g: Dictionary = Game.guest(Game.rid(role))
+		var opts: Array = Game.role_options(role)
+		var n := "%d/%d" % [opts.find(Game.rid(role)) + 1, opts.size()]
+		if g.is_empty():
+			v.add_child(_pick_line(role.to_upper(), null, "nobody", n, "no %s this trip" % role, -1, pick_row == ri + 1, inner))
+			v.add_child(_pick_sub("", inner))
+		else:
+			var port := UI.portrait(String(g["portrait"]), 2)
+			port.modulate = Color.html(String(g.get("tint", "#ffffff")))
+			v.add_child(_pick_line(role.to_upper(), port, String(g["name"]), n, String(g["role_line"]),
+				int(g["enthusiasm"]), pick_row == ri + 1, inner))
+			v.add_child(_pick_sub("likes %s.  hates %s." % [g["wants"], g["hates"]], inner))
+		v.add_child(_gap(6))
+
+	# the trip as a whole: the same word the counter shows
+	v.add_child(_gap(4))
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 8)
+	if Game.PARTY.is_empty():
+		foot.add_child(UI.label("NOBODY IS COMING. A TRIP NEEDS AT LEAST ONE GUEST.", "ember"))
+	else:
+		foot.add_child(UI.label("THE TRIP", "raccoon"))
+		foot.add_child(UI.label(Game.enthusiasm_word(Game.party_enthusiasm()), "twine", false, UI.BIG))
+		foot.add_child(UI.label("· %d %s" % [Game.PARTY.size(), "guest" if Game.PARTY.size() == 1 else "guests"], "fog"))
+	v.add_child(foot)
+
+
+const PICK_KEY_W := 76     # the row-name column
+const PICK_PORT_W := 36    # a 32px portrait and its gap
+const PICK_NAME_W := 96    # eight characters at 16px
+
+
+func _pick_line(key: String, port: Control, name: String, count: String, line: String,
+		enth: int, sel: bool, width: int) -> Control:
+	## One row of the guest sheet: slot name, portrait, ← name →, who they are,
+	## and how keen. The keenness word and its bar never clip; the line does.
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	h.custom_minimum_size = Vector2(width, 32)
+	var k := UI.label(key, "sun" if sel else "raccoon")
+	k.custom_minimum_size = Vector2(PICK_KEY_W, 0)
+	k.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(k)
+	var slot := Control.new()
+	slot.custom_minimum_size = Vector2(PICK_PORT_W - 6, 32)
+	if port != null:
+		slot.add_child(port)
+	h.add_child(slot)
+	var quick := key == "QUICK PICK"
+	var l_arrow := UI.label("←", "sun" if sel else "ash", false, UI.BIG)
+	l_arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(l_arrow)
+	# a guest's name gets a fixed column so the lines below it align; a party's
+	# name takes the whole row, less the arrows and the count
+	var name_w := width - PICK_KEY_W - PICK_PORT_W - 120 if quick else PICK_NAME_W
+	var n := UI.label(UI.fit_px(name, name_w, UI.BIG), "sun" if sel else "white", false, UI.BIG)
+	n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if quick:
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	else:
+		n.custom_minimum_size = Vector2(PICK_NAME_W, 0)
+	h.add_child(n)
+	if not quick:
+		var who := UI.clipped(UI.label(line, "paper"))
+		who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		who.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(who)
+		if enth >= 0:
+			var bar := UI.meter(float(enth), 100.0, 40, "twine", "twine")
+			bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			h.add_child(bar)
+			var w := UI.label(Game.enthusiasm_word(enth), "twine")
+			# sized for the longest word, "already in the car"
+			w.custom_minimum_size = Vector2(UI.char_w() * 19, 0)
+			w.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			h.add_child(w)
+	var c := UI.label(count, "fog")
+	c.custom_minimum_size = Vector2(UI.char_w() * 3, 0)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(c)
+	var r := UI.label("→", "sun" if sel else "ash", false, UI.BIG)
+	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(r)
+	return h
+
+
+func _pick_sub(text: String, width: int) -> Control:
+	## The line under a row, indented to sit under the name.
+	var h := HBoxContainer.new()
+	h.add_child(_spacer(PICK_KEY_W + PICK_PORT_W + 6))
+	var room := width - PICK_KEY_W - PICK_PORT_W - 6
+	h.add_child(UI.label(UI.fit_px(text, room), "fog"))
+	return h
+
+
 # ---------------------------------------------------------------- input
 
 func _unhandled_input(event: InputEvent) -> void:
 	if reviews_open:
 		if event.is_action_pressed("interact") or event.is_action_pressed("cancel"):
 			_toggle_reviews()
+		return
+	if picker_open:
+		if event.is_action_pressed("interact") or event.is_action_pressed("cancel"):
+			_toggle_picker()
+		elif event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
+			var d := 1 if event.is_action_pressed("move_down") else -1
+			pick_row = (pick_row + d + Game.ROLES.size() + 1) % (Game.ROLES.size() + 1)
+			_draw_picker()
+		elif event.is_action_pressed("move_right") or event.is_action_pressed("move_left"):
+			_picker_move(1 if event.is_action_pressed("move_right") else -1)
 		return
 	if event.is_action_pressed("move_up"):
 		zone = 0
@@ -506,17 +697,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _activate() -> void:
 	match SLOTS[cursor]:
 		"guests":
-			party_page = (party_page + 1) % Game.PARTIES.size()
-			var pr: Dictionary = Game.PARTIES[party_page]
-			Game.set_party(pr["guests"])
-			Game.party_id = String(pr["id"])
-			_refresh()
+			_toggle_picker()
 		"reviews":
 			_toggle_reviews()
 		"book":
 			var s: Dictionary = Game.SITES[page]
 			var cost := int(s["price"]) * 3
-			if Game.budget < cost:
+			if Game.budget < cost or Game.PARTY.is_empty():
 				return
 			Game.site = s
 			Game.budget -= cost

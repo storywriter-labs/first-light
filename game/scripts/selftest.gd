@@ -3,6 +3,7 @@ extends SceneTree
 ## 1. compiles every script, 2. instantiates every scene, 3. plays a whole trip
 ## with a monkey on the keyboard at 8x clock speed (20x by day), 4. checks the scrapbook shows.
 ## Exit code 0 on success. Also usable with  -- --site hollow --seed 7
+## --party <id> plays a pre-made party; --guests wren,priya a hand-built one.
 
 var t := 0.0
 var camp: Node
@@ -11,6 +12,7 @@ var done := false
 var failed := false
 var site_id := "cedar"
 var party_id := ""
+var guest_ids: Array = []
 var seed_v := 12345
 var start_msec := 0
 var max_wall := 600.0
@@ -30,6 +32,8 @@ func _initialize() -> void:
 			shots_dir = args[i + 1]
 		if args[i] == "--party" and i + 1 < args.size():
 			party_id = args[i + 1]
+		if args[i] == "--guests" and i + 1 < args.size():
+			guest_ids = Array(args[i + 1].split(",", false))
 	await process_frame
 	print("[selftest] compiling scripts")
 	for f in DirAccess.get_files_at("res://scripts"):
@@ -57,7 +61,10 @@ func _initialize() -> void:
 		await process_frame
 	print("[selftest] text budget")
 	_check_text_budget()
-	print("[selftest] playing a trip at %s, seed %d, party %s" % [site_id, seed_v, party_id if party_id != "" else "default"])
+	print("[selftest] party picker")
+	await _check_party_picker()
+	var who := party_id if party_id != "" else ("default" if guest_ids.is_empty() else ",".join(guest_ids))
+	print("[selftest] playing a trip at %s, seed %d, party %s" % [site_id, seed_v, who])
 	_prepare_game()
 	var cs: PackedScene = load("res://scenes/camp.tscn")
 	camp = cs.instantiate()
@@ -74,7 +81,8 @@ func _prepare_game() -> void:
 		for pr in g.PARTIES:
 			if pr["id"] == party_id:
 				g.set_party(pr["guests"])
-				g.party_id = party_id
+	elif not guest_ids.is_empty():
+		g.set_party(guest_ids)
 	for s in g.SITES:
 		if s["id"] == site_id:
 			g.site = s
@@ -94,6 +102,101 @@ func _prepare_game() -> void:
 	g.roll_weather()
 	g.day = 1
 	g.phase = "afternoon"
+
+
+func _check_party_picker() -> void:
+	## Drives the ranger station's guest sheet with real input, then checks every
+	## kid x adult x dog combination against the one-guest-per-role rule.
+	var g = root.get_node("Game")
+	g.seed_value = seed_v
+	var ranger: Node = (load("res://scenes/ranger.tscn") as PackedScene).instantiate()
+	root.add_child(ranger)
+	await process_frame
+	await process_frame
+	var press := func(action: String) -> void:
+		var ev := InputEventAction.new()
+		ev.action = action
+		ev.pressed = true
+		ranger._unhandled_input(ev)
+	# walk the counter to GUESTS and open the sheet
+	press.call("move_down")
+	for i in 5:
+		press.call("move_left")
+	if ranger.SLOTS[ranger.cursor] != "guests":
+		_fail("picker: counter did not reach GUESTS")
+	press.call("interact")
+	if not ranger.picker_open:
+		_fail("picker: GUESTS did not open the guest sheet")
+	# quick picks: every pre-made party, by id, in order
+	for i in g.PARTIES.size():
+		press.call("move_right")
+		var pr: Dictionary = g.PARTIES[(i + 1) % g.PARTIES.size()]
+		var want: Array = pr["guests"].duplicate()
+		var got: Array = g.party_ids()
+		want.sort()
+		got.sort()
+		if g.party_id != pr["id"] or want != got:
+			_fail("picker: quick pick %s gave %s (%s)" % [pr["id"], str(got), g.party_id])
+	# each role row cycles nobody + every guest of that role and comes home
+	for ri in g.ROLES.size():
+		press.call("move_down")
+		var role: String = g.ROLES[ri]
+		var start: String = g.rid(role)
+		var n: int = g.role_options(role).size()
+		for k in n:
+			press.call("move_right")
+			_check_slots(g, "cycling " + role)
+		if g.rid(role) != start:
+			_fail("picker: %s row did not cycle back to %s" % [role, start])
+	# every combination through the same entry point the sheet uses
+	for kid in g.role_options("kid"):
+		for adult in g.role_options("adult"):
+			for dog in g.role_options("dog"):
+				g.set_party([])
+				g.set_role("kid", kid)
+				g.set_role("adult", adult)
+				g.set_role("dog", dog)
+				_check_slots(g, "%s/%s/%s" % [kid, adult, dog])
+				var want := 0
+				for x in [kid, adult, dog]:
+					if x != "":
+						want += 1
+				if g.PARTY.size() != want:
+					_fail("picker: %s/%s/%s gave %d guests" % [kid, adult, dog, g.PARTY.size()])
+	# a second guest of a filled role is refused, not stacked
+	g.set_party(["juno", "wren", "marcus"])
+	if g.rid("kid") != "juno" or g.PARTY.size() != 2:
+		_fail("picker: a second kid was let in")
+	# nobody coming: the sheet says so, and BOOK IT refuses
+	g.set_party([])
+	press.call("interact")
+	if ranger.picker_open:
+		_fail("picker: E did not close the guest sheet")
+	ranger.cursor = ranger.SLOTS.find("book")
+	ranger._activate()
+	if not g.site.is_empty():
+		_fail("picker: booked a trip with nobody on it")
+	ranger.queue_free()
+	await process_frame
+	print("[selftest] party picker %s" % ("FAILED" if failed else "ok"))
+
+
+func _check_slots(g, ctx: String) -> void:
+	var seen := {}
+	for guest in g.PARTY:
+		var r: String = guest["role"]
+		if seen.has(r):
+			_fail("picker: two %ss at %s" % [r, ctx])
+		seen[r] = true
+		if g.rid(r) != guest["id"]:
+			_fail("picker: %s slot disagrees with the party at %s" % [r, ctx])
+	if g.party_id != g.matching_party():
+		_fail("picker: party_id %s is stale at %s" % [g.party_id, ctx])
+
+
+func _fail(msg: String) -> void:
+	push_error(msg)
+	failed = true
 
 
 func _check_text_budget() -> void:

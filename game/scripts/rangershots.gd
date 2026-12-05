@@ -2,7 +2,10 @@ extends SceneTree
 ## Layout check for the booking terminal, the twin of spotshots.gd.
 ##   xvfb-run godot --path game --script res://scripts/rangershots.gd -- --out /tmp/shots
 ## Shots: <site>_cold (nothing bought), <site>_known (everything bought),
-## plus millers_reviews (the sheet) and cedar_counter (the counter lit).
+## plus millers_reviews (the sheet) and cedar_counter (the counter lit), and the
+## guest sheet: guests_quick (a quick pick), guests_custom (a hand-built party,
+## a role row lit), guests_empty (nobody coming), plus the card and counter
+## with a hand-built party (card_custom) and with nobody (card_empty).
 
 var out := "."
 
@@ -41,6 +44,28 @@ func _initialize() -> void:
 	scene.cursor = 2
 	scene._refresh()
 	await _shot("cedar_counter")
+
+	# the guest sheet
+	g.set_party(g.PARTIES[0]["guests"])
+	scene._toggle_picker()
+	await _shot("guests_quick")
+	g.set_party(["wren", "priya"])
+	scene.pick_row = 2
+	scene._draw_picker()
+	await _shot("guests_custom")
+	scene._toggle_picker()
+	scene.cursor = 0
+	scene._refresh()
+	await _shot("card_custom")
+	g.set_party([])
+	scene._toggle_picker()
+	scene.pick_row = 3
+	scene._draw_picker()
+	await _shot("guests_empty")
+	scene._toggle_picker()
+	scene.cursor = 5
+	scene._refresh()
+	await _shot("card_empty")
 	quit(0)
 
 

@@ -105,7 +105,13 @@ in about 240 places. Every one of those now goes through a **role**: `kid`,
 - `party.json` holds a roster of guests, each with a role, an enthusiasm
   (0–100), a sprite, a tint and a starting mood, plus a list of pre-made
   parties.
-- `Game.set_party(ids)` fills at most one guest per role slot.
+- `Game.set_party(ids)` fills at most one guest per role slot, and is the
+  only place that rule lives. `Game.set_role(role, id)` swaps one slot and
+  goes through it; `Game.role_options(role)` lists who can fill a slot,
+  nobody (`""`) first.
+- `Game.party_id` follows the guest list: it is the pre-made party's id when
+  the list matches one (`Game.matching_party()`), and `""` when the player
+  built it by hand. Set the guests, never the id.
 - `Game.rid("kid")` answers who is in that slot this trip, or `""`.
 - `Game.mood("")` is a no-op.
 
@@ -249,6 +255,17 @@ is zoned rather than mixed: Up/Down chooses between the listings and the
 counter, Left/Right moves within whichever is active, so the ← → on the title
 mean what they look like.
 
+**GUESTS opens a sheet, not a cycle.** The guest sheet is drawn over the card
+in the same overlay panel as the reviews, with the same zoning: Up/Down picks a
+row, Left/Right picks who, E or Esc closes. The top row is the five pre-made
+parties as quick picks; below it is one row per role, cycling nobody and every
+roster guest of that role. Each guest row carries their portrait, the
+`role_line`, and the enthusiasm word with a bar beside it; the word has a fixed
+column so it never clips, and the `wants` / `hates` line underneath goes
+through `fit_px()`. The foot of the sheet is the trip's overall enthusiasm word,
+the same one the counter shows. The card and counter under the sheet redraw on
+every change. BOOK IT refuses an empty party and says why on the button.
+
 **The thumbnail is a map, not a screenshot.** `scripts/sitecards.gd` bakes
 `assets/ui/site_<id>.png` (320×192) by walking `CampMap`'s 40×24 grid and
 painting each tile as an 8px block in that tile's dominant colour, sampled out
@@ -339,7 +356,13 @@ keyboard at 8× clock speed.
   still log engine errors. As of this writing all 20 combinations are clean on
   4.7.stable, so any `ERROR` line is a new regression.
 - `rangershots.gd` does the same job for the booking card, which the trip
-  self-test never looks at: it renders every listing cold and fully bought.
+  self-test never looks at: it renders every listing cold and fully bought,
+  and the guest sheet with a quick pick, a hand-built party and nobody.
+- The self-test drives the guest sheet with real input before the trip:
+  every quick pick lands on its id, every role row cycles home, every
+  kid × adult × dog combination keeps one guest per role, and BOOK IT
+  refuses an empty party. `--guests wren,priya` plays a hand-built party in
+  place of `--party`.
 - Add `--shots <dir>` under a real or virtual display (`xvfb-run` works) to
   capture screenshots. This is not decoration: it caught two layout bugs the
   arithmetic had missed — overlapping trailhead signs, and a camp-store counter
@@ -380,7 +403,6 @@ there once the 4.7 templates are unpacked (see `README.md`, Run it).
 - The baked site thumbnails are flat colour-per-tile maps with speckle: they
   read at a glance but carry no relief, so a sloped site and a flat one look
   alike apart from their ground colour.
-- Parties are picked as whole pre-made sets, not guest by guest.
 - A party holds at most one guest per role, so no trip with two adults.
 - Companion AI is a few timers; the slope is shading plus a sliding tent rather
   than a skewed world; the "lie on the table and look up" pose reuses the sleep

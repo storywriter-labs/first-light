@@ -52,7 +52,8 @@ way with `--export-release "Linux" ../build/first-light.x86_64`.
 Godot's project manager also opens `game/project.godot` directly.
 
 The self-test takes `-- --site <id> --seed <n> --party <id> --shots <dir>`, so
-a change can be played against every party and every site before it ships.
+a change can be played against every party and every site before it ships;
+`--guests wren,priya` plays a hand-built party instead of `--party`.
 All 20 party × site combinations pass on 4.7.stable with a clean log. Grep the
 output for `ERROR` as well as checking the exit code — a passing run can still
 be logging engine errors.
@@ -77,11 +78,14 @@ obvious thing, and at dusk it names where dinner gets made.
 ## The four phases
 
 1. **Ranger station.** A booking terminal: four listings, paged with
-   left/right. Up/down moves along the counter: Guests, Book, guidebook
-   ($40), trip-report binder ($15), phone the ranger (free). Bought
-   information stamps onto the card in green. Booking deducts three nights.
-   Guests cycles the pre-made parties in `game/data/party.json`; the card
-   names who is coming and how much talking into it each of them took.
+   left/right. Down drops to the counter and left/right walks it: Guests,
+   Reviews, guidebook ($40), trip-report binder ($15), phone the ranger
+   (free), Book it. Bought information stamps onto the card. Booking deducts
+   three nights. Guests opens the guest sheet: one row of quick picks (the
+   five pre-made parties in `game/data/party.json`) and one row each for the
+   kid, adult and dog slot, each cycling nobody and every guest of that role.
+   The card names who is coming and how much talking into it each of them
+   took. A trip needs at least one guest.
 2. **Outfitter.** A top-down store, eleven signed aisles over six rows:
    Shelter, Sleep, Cooking, Meals, Food, Water, Clothing, Light, Comfort,
    Safety, Misc. Bump into an item to read it (price, weight, space, tags,
@@ -269,9 +273,8 @@ Waiting on an art pass: the six guests added to the roster reuse the three
 existing character rigs with a palette tint, and 14 gear items
 borrow the nearest existing 16px icon. Both are one-line fields in the data
 (`sprite` / `tint`, and `icon`) that stop being needed the moment
-`render_sprites.py` grows rigs and icons for them. Parties are also still
-picked as whole pre-made sets rather than guest by guest, and a party holds
-at most one guest per role.
+`render_sprites.py` grows rigs and icons for them. A party holds at most one
+guest per role.
 
 ## History
 
