@@ -28,8 +28,9 @@ func _ready() -> void:
 	for i in pj["colors"].size():
 		palette.append(Color.html(pj["colors"][i]))
 		names[pj["names"][i]] = i
-	font = FontFile.new()
-	font.load_bitmap_font("res://assets/ui/font.fnt")
+	# the imported resource, not load_bitmap_font(): an export ships only the
+	# imported copy of font.fnt, so parsing the raw file fails outside the editor.
+	font = load("res://assets/ui/font.fnt")
 	# a bitmap font renders only at the size it was drawn unless told otherwise;
 	# INTEGER_ONLY lets a label ask for BIG (16) and get an exact, crisp 2x.
 	font.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_INTEGER_ONLY
