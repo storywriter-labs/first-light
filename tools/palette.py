@@ -4,7 +4,7 @@
 pixel-art palette) with a few values nudged for the outdoors.
 
 Used by tools/render_sprites.py (inside Blender) and tools/build_tiles.py
-(PIL). `make art` also writes game/data/palette.json so Godot's UI reads
+(PIL). Both art scripts also write game/data/palette.json so Godot's UI reads
 the same numbers. Nothing else defines a color anywhere.
 
 No third-party imports here: this file must import inside Blender's

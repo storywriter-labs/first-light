@@ -24,21 +24,42 @@ Needs Godot 4.7 — `project.godot` declares 4.7 features, and that is what
 the game is developed and tested against — and, to re-render the art,
 Blender 4.2+ (or the `bpy` pip module) plus Python 3 with Pillow.
 
-    make art      # tools/build_tiles.py (PIL) + tools/render_sprites.py (Blender)
-    make run      # godot --path game
-    make test     # headless import + self-test: compiles every script, plays a trip
-    make export   # Linux build in build/ (needs Godot export templates installed)
+From the repo root (Windows; on Linux swap `\` for `/`):
 
-Override tool paths: `make run GODOT=godot4`, `make art BLENDER=/opt/blender/blender`.
+    python tools\build_tiles.py                     # flat UI art (PIL)
+    blender -b -P tools\render_sprites.py           # sprites, portraits, icons
+    godot --headless --path game --script res://scripts/sitecards.gd   # site thumbnails
+    godot --path game                               # play
+    godot --headless --path game --script res://scripts/selftest.gd    # self-test
+    mkdir build
+    godot --headless --path game --export-release "Windows Desktop" ../build/first-light.exe
+
+The export writes a single `build\first-light.exe` with the game embedded. The
+`build` folder must exist first; Godot will not create it. On a fresh checkout,
+run `godot --headless --path game --import` once before exporting.
+
+Exporting needs the Godot 4.7 export templates, which come from the same
+release as the editor. Either use the editor's **Editor → Manage Export
+Templates → Download and Install**, or download
+`Godot_v4.7-stable_export_templates.tpz` from the 4.7-stable GitHub release
+(it is a zip) and unpack its `templates/` folder into
+`%APPDATA%\Godot\export_templates\4.7.stable\`
+(`~/.local/share/godot/export_templates/4.7.stable/` on Linux). Only
+`version.txt` and the `windows_*_x86_64*.exe` files are needed for the
+Windows build. The `Linux` preset in `game/export_presets.cfg` works the same
+way with `--export-release "Linux" ../build/first-light.x86_64`.
+
+Godot's project manager also opens `game/project.godot` directly.
+
 The self-test takes `-- --site <id> --seed <n> --party <id> --shots <dir>`, so
 a change can be played against every party and every site before it ships.
 All 20 party × site combinations pass on 4.7.stable with a clean log. Grep the
 output for `ERROR` as well as checking the exit code — a passing run can still
 be logging engine errors.
-If `blender` isn't on the PATH, `make art` falls back to `python3 tools/render_sprites.py`,
-which works with `pip install bpy`.
+If `blender` isn't on the PATH, `python tools\render_sprites.py` works with
+`pip install bpy`.
 
-The generated art is checked in, so `make run` works without Blender.
+The generated art is checked in, so the game runs and exports without Blender.
 
 ## Controls
 
@@ -143,8 +164,8 @@ attack.
 
 ## Art pipeline
 
-`tools/palette.py` is the only place a colour is defined. `make art` also
-writes it to `game/data/palette.json` for the UI.
+`tools/palette.py` is the only place a colour is defined. Both art scripts
+also write it to `game/data/palette.json` for the UI.
 
 `tools/render_sprites.py` (run inside Blender) builds every asset from
 primitives — boxes, cylinders, cones, low-poly spheres — parented to an
@@ -186,7 +207,7 @@ Re-run it after changing a site's layout in `CampMap.gd`. The night overlay is a
 (`game/shaders/night.gdshader`) that dithers a blue-black over the screen
 with cut-outs around the fire, lantern, headlamp and RV window.
 
-`make art` twice gives byte-identical PNGs.
+Running the art scripts twice gives byte-identical PNGs.
 
 ## What's tunable
 
@@ -199,7 +220,7 @@ with cut-outs around the fire, lantern, headlamp and RV window.
   ranger station.
 - `game/data/activities.json`: everything there is to do in camp.
 - `game/data/campstore.json`: what the camp store stocks and what it costs.
-- `tools/palette.py`: the palette. Re-run `make art`.
+- `tools/palette.py`: the palette. Re-run both art scripts.
 - `tools/render_sprites.py`: `PPU` (pixels per world unit, 24), sun angle
   and strength in `reset_scene`, dither amount in `quantize`, every
   asset's size and states in `CHARACTERS` / `ANIMALS` / `OBJECTS`.
@@ -224,6 +245,7 @@ between them, and the conventions worth knowing before changing `Camp.gd`.
     tools/build_tiles.py        PIL: tiles, font, panels, overlays, chip glyphs, icon
     game/project.godot
     docs/architecture.md        how it is put together, v1 and v2
+    CHANGELOG.md                what changed, per release
     game/data/*.json            sites, gear, verdicts (v1 verbatim), party
                                 (Patch + roster + parties), activities,
                                 campstore, config, palette
@@ -233,7 +255,7 @@ between them, and the conventions worth knowing before changing `Camp.gd`.
                                 spotshots / rangershots (layout screenshots),
                                 sitecards (bakes the booking card's thumbnails)
     game/shaders/               night dither, optional scanlines
-    Makefile
+    game/export_presets.cfg     Windows Desktop and Linux export presets
 
 ## Known limits / future phases
 
@@ -244,7 +266,7 @@ few timers, the slope is shading plus a sliding tent rather than a skewed
 world, the "lie on the table for the stars" pose reuses the sleep frame.
 
 Waiting on an art pass: the six guests added to the roster reuse the three
-existing character rigs with a palette tint, and the ten new gear items
+existing character rigs with a palette tint, and 14 gear items
 borrow the nearest existing 16px icon. Both are one-line fields in the data
 (`sprite` / `tint`, and `icon`) that stop being needed the moment
 `render_sprites.py` grows rigs and icons for them. Parties are also still
@@ -310,13 +332,3 @@ diverge instead of one tuned run.
 `docs/screens/` has captures from the self-test's monkey run (ranger,
 store, camp at day/dusk/rainy night, scrapbook), so you can see the target
 look before running anything.
-
-## Without make (Windows)
-
-    python tools\build_tiles.py
-    blender -b -P tools\render_sprites.py
-    godot --headless --path game --script res://scripts/sitecards.gd
-    godot --path game
-    godot --headless --path game --script res://scripts/selftest.gd
-
-Godot's project manager also opens `game/project.godot` directly.
