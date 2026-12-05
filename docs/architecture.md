@@ -83,7 +83,7 @@ Two autoloads carry global state; everything else is per-scene.
     Sheet.gd      a Sprite2D driven by a Blender-rendered atlas (png + json)
     Actor.gd      a Sheet that walks somewhere; guests, dog, wildlife, player
     CampMap.gd    builds one site's tilemap and returns its anchor points
-    Minigame.gd   the four minigame kinds: timing, hold, wait, throw, roast
+    Minigame.gd   the five minigame kinds: timing, hold, wait, throw, roast
     selftest.gd   the headless harness (see Testing)
 
 `Camp.gd` is by far the largest file (~2,600 lines) because the trip is where
@@ -345,16 +345,31 @@ keyboard at 8× clock speed.
   arithmetic had missed — overlapping trailhead signs, and a camp-store counter
   running off the edge of the map.
 
+- **Check the export, not just the editor.** An exported build contains only
+  the *imported* copy of anything with a `.import` file, so code that reads an
+  asset's raw source (`FontFile.load_bitmap_font()`, `Image.load()`,
+  `FileAccess` on a `.png`) works in the editor and fails in the shipped game.
+  Load imported assets with `load()`. JSON has no `.import` file and ships
+  raw, so `Game._json()` is fine. To check a build boots without a Windows
+  machine, export the pack and run it headless:
+
+      godot --headless --path game --export-pack "Windows Desktop" ../build/check.pck
+      godot --headless --main-pack build/check.pck --quit-after 1500
+
+  It should print no `ERROR` lines.
+
 # Working on this from a cloud session
 
-`device_bash` on calathea was broken for a while after a Windows update on
-8 Sept 2026; as of 19 Sept it works again. The loop that works either way:
-tar the repo on calathea (or stage files), work and test in the cloud
-container, commit the changed files back. There is no git repo on calathea.
+The repo lives at `github.com/storywriter-labs/first-light`; `main` there is
+the source of truth, and the copy on calathea is a clone that tracks
+`origin/main`. The shell on calathea has no GitHub credentials, so a cloud
+session works in its own clone and pushes from there; pull on calathea
+afterwards.
 
 Godot itself runs fine in the container — download the Linux build, and
 `xvfb-run` gives it a display for screenshots — which is what makes the
-20-combination matrix practical from a session.
+20-combination matrix practical from a session. The Windows export also runs
+there once the 4.7 templates are unpacked (see `README.md`, Run it).
 
 # Known soft spots
 
