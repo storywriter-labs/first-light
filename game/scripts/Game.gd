@@ -21,7 +21,7 @@ var CAMPSTORE: Array = []
 var ACTIVITIES: Array = []
 var CFG: Dictionary = {}
 var roles: Dictionary = {}       # role -> guest id on this trip ("" when nobody fills it)
-var party_id: String = "usual"
+var party_id: String = "usual"  # the pre-made party in play, "" if hand-picked
 
 var budget: int = BUDGET
 var info: Array = []            # bought info ids
@@ -91,7 +91,6 @@ func reset() -> void:
 	site = {}
 	gear = []
 	set_party(PARTIES[0]["guests"])
-	party_id = String(PARTIES[0]["id"])
 	weather = []
 	_forecast = {}
 	flags = {}
@@ -139,6 +138,40 @@ func set_party(ids: Array) -> void:
 	moods = {}
 	for g in PARTY:
 		moods[g["id"]] = int(g["mood"])
+	party_id = matching_party()
+
+
+func role_options(role: String) -> Array:
+	## Who could fill this slot: "" (nobody) first, then every roster guest with
+	## that role, in roster order. The guest picker cycles through this list.
+	var out := [""]
+	for g in ROSTER:
+		if g["role"] == role:
+			out.append(String(g["id"]))
+	return out
+
+
+func set_role(role: String, id: String) -> void:
+	## Put `id` (or nobody, for "") in one role slot and keep the others. Goes
+	## through set_party(), so the one-guest-per-role rule has a single home.
+	var ids := []
+	for r in ROLES:
+		var who := id if r == role else rid(r)
+		if who != "":
+			ids.append(who)
+	set_party(ids)
+
+
+func matching_party() -> String:
+	## The pre-made party this guest list is, or "" for one built by hand.
+	var mine := party_ids()
+	mine.sort()
+	for pr in PARTIES:
+		var theirs: Array = pr["guests"].duplicate()
+		theirs.sort()
+		if theirs == mine:
+			return String(pr["id"])
+	return ""
 
 
 func party_ids() -> Array:
